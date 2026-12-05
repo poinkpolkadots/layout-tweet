@@ -5,10 +5,11 @@ title = 'My New Hugo Project'
 theme = 'layout-tweet'
 
 [params]
-  displayName = "ira"
-  handle      = "ira"
-  #avatar      = "/images/avatar.jpg"    falls back to your initial if unset
+  displayName = "Name"
+  handle      = "username"
+  avatar      = "/images/avatar.jpg"    # falls back to your initial if unset
 
+# allows you to put your own custom html in your markdown files (good for embedding videos), can be removed if not necessary
 [markup]
     [markup.goldmark]
         [markup.goldmark.renderer]
