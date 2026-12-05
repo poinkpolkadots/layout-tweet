@@ -8,3 +8,8 @@ theme = 'layout-tweet'
   displayName = "ira"
   handle      = "ira"
   #avatar      = "/images/avatar.jpg"    falls back to your initial if unset
+
+[markup]
+    [markup.goldmark]
+        [markup.goldmark.renderer]
+            unsafe = true

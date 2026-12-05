@@ -9,288 +9,102 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #e1e5ed;
-            --hi: #ffffff;
-            --lo: #b9c0d0;
-            --text: #2a3042;
-            --muted: #8c93a6;
-            --accent: #5468d4;
-            --raised: 10px 10px 20px var(--lo), -10px -10px 20px var(--hi);
-            --raised-sm: 5px 5px 10px var(--lo), -5px -5px 10px var(--hi);
-            --inset: inset 4px 4px 8px var(--lo), inset -4px -4px 8px var(--hi);
-            --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-theme="light"]) {
-                --bg: #262a33;
-                --hi: #30353f;
-                --lo: #1a1d24;
-                --text: #e4e7ef;
-                --muted: #7c8498;
-                --accent: #8d9cff;
-            }
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-        html { background: var(--bg); }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--font);
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-        }
-        .sr-only {
-            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-            overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-        }
-        a { color: var(--accent); }
-        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-         
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin: 1.25rem auto 0;
-            width: min(100% - 2rem, 62rem);
-            padding: .6rem .7rem .6rem 1.5rem;
-            border-radius: 999px;
-            background: var(--bg);
-            box-shadow: var(--raised-sm);
-        }
-        .nav__brand {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text);
-            text-decoration: none;
-        }
-        .nav__link {
-            padding: .55rem 1.2rem;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: .95rem;
-            color: var(--muted);
-            text-decoration: none;
-            box-shadow: var(--raised-sm);
-            transition: box-shadow .15s, color .15s;
-        }
-        .nav__link:hover { color: var(--text); }
-        .nav__link:active { box-shadow: var(--inset); }
-
-         
-        main {
-            flex: 1;
-            display: grid;
-            place-items: center;
-            padding: 3rem 1rem 3rem;
-        }
-        .deck { width: min(100%, 38rem); }
-        .stack { position: relative; margin-bottom: 3.5rem; }
-
-        .card {
-            border-radius: 32px;
-            background: var(--bg);
-            box-shadow: var(--raised);
-        }
-        .card--ghost {
-            position: absolute;
-            inset: 0;
-            box-shadow: var(--raised-sm);
-            pointer-events: none;
-        }
-        .card--ghost:nth-child(1) { transform: translateY(32px) scale(.92) rotate(1.8deg); z-index: 0; }
-        .card--ghost:nth-child(2) { transform: translateY(16px) scale(.96) rotate(-1.3deg); z-index: 1; }
-        .card--main {
-            position: relative;
-            z-index: 2;
-            padding: 2rem 2rem 1.25rem;
-        }
-
-        .author { display: flex; align-items: center; gap: 1rem; }
-        .avatar {
-            flex: none;
-            width: 62px; height: 62px;
-            padding: 5px;
-            border-radius: 50%;
-            background: var(--bg);
-            box-shadow: var(--raised-sm);
-        }
-        .avatar img, .avatar span {
-            display: grid; place-items: center;
-            width: 100%; height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: var(--bg);
-            box-shadow: var(--inset);
-            font-weight: 700; font-size: 1.3rem; color: var(--accent);
-        }
-        .author__name { font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
-        .author__handle { color: var(--muted); font-size: .95rem; }
-
-        .tweet {
-            margin: 1.5rem 0 1.25rem;
-            font-size: clamp(1.2rem, 2.6vw, 1.5rem);
-            line-height: 1.45;
-            overflow-wrap: anywhere;
-        }
-        .tweet > :first-child { margin-top: 0; }
-        .tweet > :last-child { margin-bottom: 0; }
-        .tweet p { margin: 0 0 1em; }
-        .tweet img, .tweet video {
-            display: block; max-width: 100%; height: auto;
-            border-radius: 20px;
-            box-shadow: var(--inset);
-            padding: 6px;
-        }
-        .tweet blockquote {
-            margin: 1em 0; padding: .75rem 1.1rem;
-            border-radius: 18px; box-shadow: var(--inset);
-            color: var(--muted);
-        }
-        .tweet code {
-            font-size: .85em; padding: .1em .4em; border-radius: 8px; box-shadow: var(--inset);
-        }
-        .tweet pre {
-            overflow-x: auto; padding: 1rem; border-radius: 18px; box-shadow: var(--inset);
-            font-size: .85rem;
-        }
-        .tweet pre code { box-shadow: none; padding: 0; }
-
-        .stamp { color: var(--muted); font-size: .95rem; }
-
-        .groove {
-            height: 4px; margin: 1.1rem 0 .75rem;
-            border-radius: 4px;
-            box-shadow: var(--inset);
-        }
-
-         
-        .actions { display: flex; justify-content: space-around; }
-        .action {
-            display: grid; place-items: center;
-            width: 44px; height: 44px;
-            border: 0; border-radius: 50%;
-            background: transparent;
-            color: var(--muted);
-            opacity: .5;
-            cursor: not-allowed;
-        }
-        .action svg { width: 22px; height: 22px; }
-
-         
-        .controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.25rem;
-        }
-        .neu-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-            height: 56px; min-width: 56px;
-            padding: 0;
-            border: 0; border-radius: 999px;
-            background: var(--bg);
-            color: var(--text);
-            font: 600 1rem var(--font);
-            text-decoration: none;
-            box-shadow: var(--raised-sm);
-            cursor: pointer;
-            transition: box-shadow .15s, color .15s;
-        }
-        .neu-btn svg { width: 24px; height: 24px; }
-        .neu-btn:hover { color: var(--accent); }
-        .neu-btn:active { box-shadow: var(--inset); }
-        .neu-btn--wide { padding: 0 1.6rem; }
-        .neu-btn[aria-disabled="true"] {
-            color: var(--muted); opacity: .45; box-shadow: var(--inset); cursor: default; pointer-events: none;
-        }
-
-        @media (max-width: 520px) {
-            .card--main { padding: 1.5rem 1.25rem 1rem; }
-            .nav { padding-left: 1.1rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            * { transition: none !important; }
-        }
-
-        :root[data-theme="dark"] {
-            --bg: #262a33;
-            --hi: #30353f;
-            --lo: #1a1d24;
-            --text: #e4e7ef;
-            --muted: #7c8498;
-            --accent: #8d9cff;
-        }
-        :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-
-        .stamp a { color: inherit; text-decoration: none; }
-        .stamp a:hover { text-decoration: underline; }
-        .empty { color: var(--muted); text-align: center; }
-
-         
-        .main--list { place-items: start center; }
-        .list { width: min(100%, 44rem); }
-        .crumb {
-            display: inline-block; margin-bottom: 1.25rem; padding: .5rem 1rem;
-            border-radius: 999px; box-shadow: var(--raised-sm);
-            color: var(--muted); font-weight: 600; font-size: .9rem; text-decoration: none;
-            transition: box-shadow .15s, color .15s;
-        }
-        .crumb:hover { color: var(--text); }
-        .crumb:active { box-shadow: var(--inset); }
-        .page-head { padding: 1.4rem 1.75rem; margin-bottom: 2rem; border-radius: 24px; box-shadow: var(--inset); }
-        .page-head h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; }
-        .page-head p { margin: .3rem 0 0; color: var(--muted); }
-
-        .chips { display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
-        .chip {
-            display: inline-flex; align-items: center; gap: .7rem;
-            padding: .7rem .7rem .7rem 1.3rem; border-radius: 999px;
-            box-shadow: var(--raised-sm); color: var(--text); font-weight: 600; text-decoration: none;
-            transition: box-shadow .15s, color .15s;
-        }
-        .chip:hover { color: var(--accent); }
-        .chip:active { box-shadow: var(--inset); }
-        .chip__count {
-            min-width: 2rem; padding: .2rem .6rem; border-radius: 999px; box-shadow: var(--inset);
-            color: var(--muted); font-size: .85rem; text-align: center;
-        }
-
-        .year { margin: 2.25rem 0 1rem .5rem; font-size: 1rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
-        .year:first-of-type { margin-top: 0; }
-        .rows { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
-        .row {
-            display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; align-items: center;
-            padding: 1rem 1.4rem 1rem 1rem; border-radius: 22px; box-shadow: var(--raised-sm);
-            color: var(--text); text-decoration: none; transition: box-shadow .15s, color .15s;
-        }
-        .row:hover { color: var(--accent); }
-        .row:active { box-shadow: var(--inset); }
-        .row__date {
-            padding: .55rem .4rem; border-radius: 14px; box-shadow: var(--inset);
-            text-align: center; font-size: .8rem; font-weight: 600; color: var(--muted); line-height: 1.2;
-        }
-        .row__date b { display: block; font-size: 1.3rem; color: var(--text); }
-        .row__text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        @media (max-width: 520px) { .row { grid-template-columns: 4.2rem 1fr; gap: .9rem; } }
-    </style>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <nav class="nav" aria-label="Main">
-  <a class="nav__brand" href="/">My New Hugo Project</a><a class="nav__link" href="/posts/">All posts</a>
+  <a class="nav__brand" href="/">My New Hugo Project</a>
+  <div class="nav__buttons"><a class="nav__link" href="/posts/">All posts</a>
+    <a class="nav__link" href="/tags/">Tags</a>
+  </div>
 </nav>
 <main>
     <div class="deck">
         
         
-        <p class="empty">No posts yet.</p>
+        
+        
+
+<div class="stack">
+    <div class="card card--ghost" aria-hidden="true"></div>
+    <div class="card card--ghost" aria-hidden="true"></div>
+
+    <article class="card card--main">
+        <h1 class="sr-only">Post3</h1>
+
+        <header class="author">
+            <div class="avatar">
+                
+                <span aria-hidden="true">I</span>
+                
+            </div>
+            <div>
+                <div class="author__name">ira</div>
+                <div class="author__handle">@ira</div>
+            </div>
+        </header>
+
+        <div class="tweet">
+            <p>cool</p>
+
+        </div>
+
+        
+        <ul class="tags">
+            
+            <a href="/tags/tag1/"><li><svg fill="currentColor" stroke="currentColor" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M278.7 64.7C296 68.4 307 85.4 303.3 102.7L284.2 192L410.7 192L432.7 89.3C436.4 72 453.4 61 470.7 64.7C488 68.4 499 85.4 495.3 102.7L476.2 192L544 192C561.7 192 576 206.3 576 224C576 241.7 561.7 256 544 256L462.4 256L435 384L502.8 384C520.5 384 534.8 398.3 534.8 416C534.8 433.7 520.5 448 502.8 448L421.2 448L399.2 550.7C395.5 568 378.5 579 361.2 575.3C343.9 571.6 332.9 554.6 336.6 537.3L355.7 448L229.2 448L207.2 550.7C203.5 568 186.5 579 169.2 575.3C151.9 571.6 140.9 554.6 144.6 537.3L163.8 448L96 448C78.3 448 64 433.7 64 416C64 398.3 78.3 384 96 384L177.6 384L205 256L137.2 256C119.5 256 105.2 241.7 105.2 224C105.2 206.3 119.5 192 137.2 192L218.8 192L240.8 89.3C244.4 72 261.4 61 278.7 64.7zM270.4 256L243 384L369.5 384L396.9 256L270.4 256z"/></svg> Tag1</li></a>
+            
+        </ul>
+        
+
+        <time class="stamp" datetime="2026-12-03T19:50:09-05:00"><a href="/posts/post3/">
+        7:50 PM &nbsp;Dec 3, 2026
+    </a></time>
+
+        <div class="groove" role="presentation"></div>
+
+        <div class="actions" aria-label="Post actions (not available)">
+            <button class="action" type="button" disabled aria-label="Like">
+                <svg fill="currentColor" stroke="currentColor" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z"/></svg>
+            <button class="action" type="button" disabled aria-label="Repost">
+                <svg fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M150.6 105.4C138.1 92.9 117.8 92.9 105.3 105.4L41.3 169.4C32.1 178.6 29.4 192.3 34.4 204.3C39.4 216.3 51.1 224 64 224L96 224L96 448C96 501 139 544 192 544L320 544C337.7 544 352 529.7 352 512C352 494.3 337.7 480 320 480L192 480C174.3 480 160 465.7 160 448L160 224L192 224C204.9 224 216.6 216.2 221.6 204.2C226.6 192.2 223.8 178.5 214.7 169.3L150.7 105.3zM489.4 534.6C501.9 547.1 522.2 547.1 534.7 534.6L598.7 470.6C607.9 461.4 610.6 447.7 605.6 435.7C600.6 423.7 588.9 416 576 416L544 416L544 192C544 139 501 96 448 96L320 96C302.3 96 288 110.3 288 128C288 145.7 302.3 160 320 160L448 160C465.7 160 480 174.3 480 192L480 416L448 416C435.1 416 423.4 423.8 418.4 435.8C413.4 447.8 416.2 461.5 425.3 470.7L489.3 534.7z"/></svg>
+            </button>
+            <button class="action" type="button" disabled aria-label="Share">
+                <svg fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M342.6 73.4C330.1 60.9 309.8 60.9 297.3 73.4L169.3 201.4C156.8 213.9 156.8 234.2 169.3 246.7C181.8 259.2 202.1 259.2 214.6 246.7L288 173.3L288 384C288 401.7 302.3 416 320 416C337.7 416 352 401.7 352 384L352 173.3L425.4 246.7C437.9 259.2 458.2 259.2 470.7 246.7C483.2 234.2 483.2 213.9 470.7 201.4L342.7 73.4zM160 416C160 398.3 145.7 384 128 384C110.3 384 96 398.3 96 416L96 480C96 533 139 576 192 576L448 576C501 576 544 533 544 480L544 416C544 398.3 529.7 384 512 384C494.3 384 480 398.3 480 416L480 480C480 497.7 465.7 512 448 512L192 512C174.3 512 160 497.7 160 480L160 416z"/></svg>            </button>
+        </div>
+    </article>
+</div>
+        <div class="controls">
+    <span class="neu-btn" aria-disabled="true" aria-label="No newer post">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </span>
+    <button class="neu-btn neu-btn--wide" type="button" id="shuffle-post"
+            data-current="/posts/post3/" data-posts="[&#34;/posts/post3/&#34;,&#34;/posts/post2/&#34;,&#34;/posts/post/&#34;]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+        Shuffle
+    </button>
+    <a class="neu-btn" href="/posts/post2/" rel="next" aria-label="Older post" title="Older post">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+    
+</div>
+<script>
+    (function () {
+        var btn = document.getElementById('shuffle-post');
+        if (!btn) return;
+        var urls = [];
+        try { urls = JSON.parse(btn.dataset.posts || '[]'); } catch (e) {}
+        var others = urls.filter(function (u) { return u !== btn.dataset.current; });
+        if (!others.length) {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            return;
+        }
+        btn.addEventListener('click', function () {
+            window.location.href = others[Math.floor(Math.random() * others.length)];
+        });
+    })();
+</script>
         
     </div>
 </main>
